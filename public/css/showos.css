@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --azul-escuro: #18206F;
+    --azul-claro: #8075FF;
+    --branco: #F8F0FB;
+    --verde-sucesso: #28a745;
+    --laranja-alerta: #FF9800;
+    --borda: #E0E0E0;
+    --fundo-card: #fcfcfc;
+}
+
+* {
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Fundo mais suave, tira o preto "vazio" */
+    background-color: #F4F6F9; 
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Trava a rolagem da página toda, só o meio vai rolar */
+}
+
+/* ================================
+   MENU LATERAL (O Padrão Premium)
+   ================================ */
+#lateral {
+    padding: 30px 15px;
+    width: 260px;
+    height: 100vh;
+    background-color: var(--azul-escuro); /* MUDAMOS PARA O ESCURO! Dá muito mais sofisticação */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    box-shadow: 2px 0px 15px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+/* Caso você tenha colocado a logo lá no HTML */
+.logo-sidebar {
+    color: var(--branco);
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Uma linha divisória quase invisível */
+    letter-spacing: 1px;
+}
+
+.logo-sidebar span {
+    color: var(--azul-claro);
+}
+
+#lateral a {
+    padding: 12px 20px;
+    border-radius: 8px;
+    width: 100%;
+    text-align: left;
+    text-transform: capitalize; /* Tira o GRITÃO do tudo maiúsculo, fica mais suave */
+    text-decoration: none;
+    cursor: pointer;
+    color: #A0A5CA; /* Um tom de azul bem apagadinho pra não cansar a vista */
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+    border-left: 4px solid transparent; /* Prepara a bordinha pro hover */
+}
+
+/* O Efeito de passar o mouse */
+#lateral a:hover {
+    background-color: rgba(128, 117, 255, 0.15); /* Fundo dá uma leve clareada transparente */
+    color: var(--branco); /* A letra acende pro branco */
+    border-left: 4px solid var(--azul-claro); /* Acende uma barrinha azul na esquerda */
+    transform: translateX(4px); /* Aquele pulinho de leve */
+}
+
+/* ================================
+   PAINEL CENTRAL
+   ================================ */
+#central {
+    flex: 1; /* Ocupa 100% do espaço que sobrar da tela */
+    height: 100vh;
+    padding: 40px 50px;
+    background-color: var(--branco);
+    overflow-y: auto; /* A rolagem acontece só aqui dentro agora */
+    border-radius: 0; 
+    margin: 0;
+}
+
+/* ================================
+   CARDS DE INFORMAÇÃO (OS, Veículo, Func)
+   ================================ */
+#central > div:not(:last-of-type) {
+    display: inline-block;
+    width: 32%; /* Deixa os 3 cards um do lado do outro */
+    vertical-align: top;
+    background-color: var(--fundo-card);
+    border: 1px solid #eaeaea;
+    border-top: 5px solid var(--azul-claro); 
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-right: 1%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Força o primeiro card (Dados da OS) a ser maior pra caber as descrições */
+#central > div:nth-of-type(1) {
+    width: 100%;
+    display: block;
+    border-top-color: var(--azul-escuro);
+}
+
+/* Cards menores (Funcionario e Veiculo) */
+#central > div:nth-of-type(2),
+#central > div:nth-of-type(3) {
+    width: 48%;
+}
+
+#central > div h3 {
+    color: var(--azul-escuro);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+#central > div p {
+    font-size: 14px;
+    color: #444;
+    margin: 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #eee; 
+}
+
+#central > div p strong {
+    color: var(--azul-escuro);
+    display: inline-block;
+    width: 150px; /* Alinha os rótulos */
+}
+
+/* Botões "Visualizar" dentro dos cards */
+#central > div a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 12px;
+    background-color: #e0e0e0;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+#central > div a:hover {
+    background-color: var(--azul-claro);
+    color: var(--branco);
+}
+
+/* ================================
+   TABELA DE PEÇAS
+   ================================ */
+#central table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+#central thead tr {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+}
+
+#central th, #central td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+    font-size: 14px;
+}
+
+#central tbody tr:hover {
+    background-color: #F8F0FB;
+}
+
+/* ================================
+   RESUMO FINANCEIRO (Estilo Tabela)
+   ================================ */
+#central > div:last-of-type {
+    display: block;
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #333;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Mantém a cor do topo dentro das bordas arredondadas */
+    padding: 0; /* Tiramos o padding pra colar nas bordas */
+    border: none;
+}
+
+/* O título vira o cabeçalho escuro da tabela */
+#central > div:last-of-type h3 {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    padding: 12px 15px;
+    font-size: 14px;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-left: none;
+}
+
+/* Cada linha de valor vira uma linha da tabela */
+#central > div:last-of-type p {
+    font-size: 14px;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borda);
+    padding: 12px 15px;
+    color: #333;
+}
+
+/* Efeito hover igual ao das peças */
+#central > div:last-of-type p:hover {
+    background-color: #F8F0FB;
+}
+
+#central > div:last-of-type p strong {
+    color: var(--azul-escuro);
+    font-weight: 700;
+    width: auto;
+}
+
+#central > div:last-of-type hr {
+    display: none; /* A linha tracejada some, já temos as bordas das linhas */
+}
+
+/* O Total vira o rodapé destacado */
+#central > div:last-of-type h2 {
+    color: var(--azul-escuro);
+    font-size: 22px;
+    text-align: right;
+    margin: 0;
+    padding: 20px 15px;
+    background-color: #FAFAFA;
+}
+
+/* ================================
+   BOTÕES DE AÇÃO (Rodapé)
+   ================================ */
+#central > a[href*="edit"],
+#central > a[href*="index"] {
+    display: inline-block;
+    padding: 14px 30px;
+    margin-right: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+/* Botão Editar */
+#central > a[href*="edit"] {
+    background-color: var(--azul-claro);
+    color: #fff;
+}
+
+#central > a[href*="edit"]:hover {
+    background-color: #18206F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+}
+
+/* Botão Voltar */
+#central > a[href*="index"] {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+#central > a[href*="index"]:hover {
+    background-color: #ccc;
+    color: #222;
+}

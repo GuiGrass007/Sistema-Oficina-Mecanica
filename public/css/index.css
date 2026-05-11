@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+:root {
+    --azul-escuro: #18206F;
+    --azul-claro: #8075FF;
+    --branco: #F8F0FB;
+    --vermelho: #FF312E;
+    --fundo-cinza: #F4F6F9;
+}
+
+* {
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--fundo-cinza);
+    display: flex;
+    height: 100vh;
+    overflow: hidden; 
+}
+
+.logo-sidebar {
+    color: var(--branco);
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    letter-spacing: 1px;
+}
+
+.logo-sidebar span {
+    color: var(--azul-claro);
+}
+
+/* ================================
+   MENU LATERAL
+   ================================ */
+#lateral {
+    padding: 30px 15px;
+    width: 260px;
+    height: 100vh;
+    background-color: var(--azul-escuro);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    z-index: 10;
+}
+
+#lateral a {
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #A0A5CA;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#lateral a:hover {
+    background-color: rgba(128, 117, 255, 0.15);
+    color: var(--branco);
+}
+
+/* ================================
+   PAINEL CENTRAL
+   ================================ */
+#central {
+    flex: 1;
+    height: 100vh;
+    padding: 40px 50px;
+    background-color: var(--branco);
+    overflow-y: auto; 
+}
+
+/* ================================
+   HEADER (Título + Ações + Busca)
+   ================================ */
+header {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha */
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+header h2 {
+    color: var(--azul-escuro);
+    font-size: 28px;
+    flex: 1; /* Empurra o resto para a direita */
+}
+
+/* Estilo dos links de Cadastrar e PDF */
+header > a {
+    padding: 12px 20px;
+    background-color: var(--azul-claro);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+header > a:hover { background-color: var(--azul-escuro); }
+
+/* FORM DE BUSCA (Ocupando a linha de baixo) */
+header form {
+    width: 100%; /* Faz ocupar a largura total */
+    display: flex;
+    gap: 10px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    margin-top: 10px;
+}
+
+header form input[type="text"] {
+    flex: 1; /* Input cresce o máximo possível */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+header form button.buscar {
+    padding: 12px 30px;
+    background-color: var(--azul-claro);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* ================================
+   TABELA E BOTÕES (FIX BUGS)
+   ================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+thead tr { background-color: var(--azul-escuro); color: var(--branco); }
+
+/* RESET DOS BOTÕES DENTRO DA TD */
+td a, 
+td form, 
+td button {
+    display: inline-block !important; /* Força ficarem na mesma linha */
+    vertical-align: middle;
+    margin: 0 2px !important;
+}
+
+/* Zera o estilo de "bloco" do form que vem do Laravel */
+td form {
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: auto !important;
+}
+
+td a, td button {
+    padding: 8px 15px !important;
+    font-size: 11px !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+td a { background-color: var(--azul-claro); }
+td button.desativar { background-color: var(--vermelho); }
+
+td a:hover, td button.desativar:hover { opacity: 0.8; }
+
+hr {
+    border: none;
+    border-bottom: 2px solid var(--azul-claro);
+    opacity: 0.2;
+    margin-bottom: 20px;
+}
